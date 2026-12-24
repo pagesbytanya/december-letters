@@ -33,15 +33,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          archives=(December-Letters-GitHub-site-part-*.zip)
-          if [ "${#archives[@]}" -ne 2 ]; then
-            echo "Expected two December Letters ZIP parts; found ${#archives[@]}."
-            printf '%s\n' "${archives[@]}"
-            exit 1
-          fi
-          for archive in "${archives[@]}"; do
-            unzip -q "$archive" -d _site
-          done
+          unzip -q December-Letters-ios-update-part-1.zip -d _site
+          unzip -q December-Letters-ios-update-part-2.zip -d _site
           test -f _site/index.html
           test -d _site/assets
           touch _site/.nojekyll
@@ -53,5 +46,4 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
-
         uses: actions/deploy-pages@v4
