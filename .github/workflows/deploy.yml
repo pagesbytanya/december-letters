@@ -33,8 +33,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          unzip -q December-Letters-ios-update-part-1.zip -d _site
-          unzip -q December-Letters-ios-update-part-2.zip -d _site
+          unzip -q December-Letters-da-gd-part-1.zip -d _site
+          unzip -q December-Letters-da-gd-part-2.zip -d _site
           test -f _site/index.html
           test -d _site/assets
           touch _site/.nojekyll
